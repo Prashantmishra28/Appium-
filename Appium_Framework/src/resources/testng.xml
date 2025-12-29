@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+
+<suite name="All Test Suite">
+    <listeners>
+        <listener class-name="com.indiamart.qa.Listeners.listeners"/>
+        <listener class-name="com.indiamart.qa.RetryMechanism.RetryTransformer"/>
+    </listeners>
+    <test verbose="2" preserve-order="true" name="AppLoginTest">
+        <classes>
+            <class name="com.indiamart_app.qa.Testcases.AppLoginTest"> </class>
+<!--            <class name="com.indiamart_app.qa.Testcases.SearchFunctionalityTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.HamBurgerMenuTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.HomePageTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.ReminderTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.UpSellTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.TicketPageTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.ChurnPageTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.FeedbackTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.NotificationTest"> </class>-->
+<!--            <class name="com.indiamart_app.qa.Testcases.CompanyCardTest"> </class>-->
+        </classes>
+    </test>
+</suite>

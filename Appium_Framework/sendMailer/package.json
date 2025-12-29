@@ -1,0 +1,9 @@
+{
+  "name": "jenkins-mailer",
+  "version": "1.0.0",
+  "main": "sendmail.js",
+  "dependencies": {
+    "minimist": "^1.2.8",
+    "nodemailer": "^6.10.1"
+  }
+}

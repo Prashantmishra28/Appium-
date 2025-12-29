@@ -1,0 +1,109 @@
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        buildDiscarder(logRotator(numToKeepStr: '20'))
+    }
+
+    triggers {
+        cron('0 10 * * *') // daily at 10 AM
+    }
+
+    environment {
+        JAVA_HOME   = "C:\\Program Files\\Java\\jdk-21"
+        MAVEN_HOME  = "C:\\Program Files\\apache-maven-3.9.9"
+        NODE_HOME   = "C:\\Users\\VICTUS\\AppData\\Roaming\\npm"
+        PATH        = "${JAVA_HOME}\\bin;${MAVEN_HOME}\\bin;${NODE_HOME};${env.PATH}"
+
+        PROJECT_DIR = "C:\\Users\\VICTUS\\IdeaProjects\\Test\\Tele_Monthly_App"
+        REPORT_DIR  = "${PROJECT_DIR}\\test-output\\ExtentReports"
+    }
+
+    stages {
+
+        stage('Checkout from GitLab') {
+            steps {
+                git branch: 'master',
+                    credentialsId: 'gitlab-creds',
+                    url: 'https://scm.intermesh.net/indiamart-bi/qa_merp_automation.git'
+            }
+        }
+
+        stage('Kill Old Processes') {
+            steps {
+                bat '''
+                taskkill /F /IM adb.exe >nul 2>&1 || exit 0
+                taskkill /F /IM node.exe >nul 2>&1 || exit 0
+                '''
+            }
+        }
+
+        stage('Clean Old Logs') {
+            steps {
+                bat """
+                cd "${PROJECT_DIR}"
+                if exist logs\\automation.log del logs\\automation.log
+                if exist logs\\*.* del logs\\*.* /Q
+                """
+            }
+        }
+
+        stage('Check & Install Appium Driver') {
+            steps {
+                bat '''
+                echo Checking installed Appium drivers...
+                appium driver update uiautomator2 || appium driver install uiautomator2
+                '''
+            }
+        }
+
+        stage('Check Appium Service') {
+            steps {
+                bat '''
+                sc query AppiumService | findstr /I "RUNNING" >nul
+                if %ERRORLEVEL% NEQ 0 (
+                    echo Appium service is NOT running! Starting...
+                    net start AppiumService
+                    timeout /t 5
+                ) else (
+                    echo Appium service is running.
+                )
+                '''
+            }
+        }
+
+        stage('Install Maven Dependencies') {
+            steps {
+                bat """
+                cd "${PROJECT_DIR}"
+                mvn clean install -DskipTests
+                """
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                bat """
+                cd "${PROJECT_DIR}"
+                mvn clean test
+                """
+            }
+        }
+
+        stage('Archive Reports') {
+            steps {
+                archiveArtifacts artifacts: 'LatestExtentReport.html', fingerprint: true
+            }
+        }
+    }
+
+    post {
+        always {
+            bat '''
+            taskkill /F /IM adb.exe  >nul 2>&1 || exit 0
+            taskkill /F /IM node.exe >nul 2>&1 || exit 0
+            '''
+        }
+    }
+}

@@ -1,0 +1,68 @@
+<html>
+<body style="font-family: Arial, sans-serif; font-size: 14px; color: #222; background-color: #f4f6f8; padding: 20px;">
+
+<div style="background: #ffffff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1);">
+
+    <h2 style="color: #0057d8;">📊 Tele M Monthly Automation – Execution Summary</h2>
+
+    <p>Hello Team,</p>
+
+    <p>
+        The automation suite has completed with status:
+        <b style="color: {{statusColor}}; font-size: 15px;">{{statusText}}</b>
+    </p>
+
+    <h3 style="margin-top: 20px;">🔎 Build Information</h3>
+
+    <table style="border-collapse: collapse; width: 70%; margin-bottom: 20px;">
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd; background:#fafafa;"><b>Build Number</b></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">{{buildNumber}}</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd; background:#fafafa;"><b>Job Name</b></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">{{jobName}}</td>
+        </tr>
+        <tr>
+            <td style="padding: 10px; border: 1px solid #ddd; background:#fafafa;"><b>Build URL</b></td>
+            <td style="padding: 10px; border: 1px solid #ddd;">
+                <a href="{{buildUrl}}" style="color:#0057d8;">{{buildUrl}}</a>
+            </td>
+        </tr>
+    </table>
+
+    <h3>📈 Test Execution Stats</h3>
+
+    <table style="border-collapse: collapse; width: 50%;">
+        <tr>
+            <td style="padding: 8px; border: 1px solid #ddd;"><b>Total Tests</b></td>
+            <td style="padding: 8px; border: 1px solid #ddd;">{{totalTests}}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; border: 1px solid #ddd; color:green;"><b>Passed</b></td>
+            <td style="padding: 8px; border: 1px solid #ddd; color:green;">{{passedTests}}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; border: 1px solid #ddd; color:red;"><b>Failed</b></td>
+            <td style="padding: 8px; border: 1px solid #ddd; color:red;">{{failedTests}}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; border: 1px solid #ddd; color:#c98200;"><b>Skipped</b></td>
+            <td style="padding: 8px; border: 1px solid #ddd; color:#c98200;">{{skippedTests}}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; border: 1px solid #ddd;"><b>Total Duration</b></td>
+            <td style="padding: 8px; border: 1px solid #ddd;">{{executionTime}}</td>
+        </tr>
+    </table>
+
+    <p style="margin-top: 10px;">
+        <a href="{{extentReportUrl}}" style="color:#0057d8;">View Extent Report</a>
+    </p>
+
+    <p style="margin-top: 25px;">Regards,<br>
+        <b>Jenkins Automation</b></p>
+
+</div>
+</body>
+</html>
